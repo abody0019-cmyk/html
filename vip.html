@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملفات حيدر عادل | سرعة فائقة لألعابك</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* لوحة الألوان الأساسية */
+        :root {
+            --primary-dark: #0A192F;
+            --secondary-dark: #12223b;
+            --accent-blue: #0077B6;
+            --accent-green: #00BFA6;
+            --text-light: #f5f5f5;
+            --text-muted: #aaa;
+            --bg-gradient: linear-gradient(145deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+        }
+
+        /* تنسيقات أساسية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap');
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* الترويسة الثابتة */
+        header {
+            background-color: rgba(10, 25, 47, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(0, 119, 182, 0.4);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+        }
+
+        .logo i {
+            margin-left: 10px;
+            color: var(--accent-green);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* القسم الرئيسي (Hero Section) */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(0, 119, 182, 0.6)), url('https://images.unsplash.com/photo-1549495048-b42af918237b?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: var(--primary-dark);
+            padding: 16px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 10px 30px rgba(0, 191, 166, 0.4);
+            border: 2px solid transparent;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            border: 2px solid var(--accent-green);
+            color: var(--text-light);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 18px 40px rgba(0, 191, 166, 0.6);
+        }
+        
+        /* تأثيرات الأقسام */
+        .section {
+            padding: 100px 0;
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تصميم قسم المميزات */
+        .features {
+            background-color: var(--secondary-dark);
+            border-top: 1px solid rgba(0, 119, 182, 0.3);
+            border-bottom: 1px solid rgba(0, 119, 182, 0.3);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--text-light);
+            position: relative;
+            font-size: 2.5rem;
+            font-weight: 800;
+            padding-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background-color: var(--accent-green);
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 119, 182, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 191, 166, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0, 191, 166, 0.4);
+            border-color: var(--accent-green);
+        }
+
+        .feature-card:hover:before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            color: var(--accent-green);
+            margin-bottom: 25px;
+            transition: color 0.3s ease;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* قسم آراء العملاء */
+        .testimonials {
+            background-color: var(--primary-dark);
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 119, 182, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: #ddd;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            margin-top: 20px;
+            font-weight: bold;
+            color: var(--accent-green);
+            display: block;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* قسم التسعير */
+        .pricing {
+            background: linear-gradient(145deg, var(--secondary-dark) 0%, var(--primary-dark) 100%);
+            border-top: 1px solid rgba(0, 119, 182, 0.3);
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+            max-width: 550px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--accent-blue);
+            animation: slideInRight 1s ease-out forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+        
+        .pricing-card.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .price-header {
+            background-color: rgba(0, 191, 166, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .price-tag {
+            font-size: 4.5rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-duration {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+        
+        .price-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: right;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+        }
+
+        .price-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #444;
+            color: #ddd;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .price-features li i {
+            color: var(--accent-green);
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 25px;
+            left: -35px;
+            background: linear-gradient(135deg, #FFD700, #F0A500);
+            color: #333;
+            padding: 5px 40px;
+            transform: rotate(-45deg);
+            font-weight: 800;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--primary-dark);
+            color: #555;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0, 119, 182, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: 120px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing-card {
+                padding: 30px;
+            }
+            .price-tag {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>ملفات حيدر عادل</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>مليت من ضعف النت والتقطيع؟ 😔 الحل وصل!</h1>
+            <p>انطلق نحو تجربة إنترنت استثنائية مع أقوى ملفات الـ VPS. سرعة صاروخية، ثبات لا مثيل له، وبنغ مثالي للالعاب. كل هذا بعرض حصري لمستخدمي سوشيال أودي.</p>
+            <a href="https://t.me/AA_TPT" class="cta-button">ابدأ تجربتك الآن</a>
+        </div>
+    </section>
+
+    <section class="features section">
+        <div class="container">
+            <h2 class="section-title">لماذا تختار اشتراكنا؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>سرعة لا تُصدق</h3>
+                    <p>استمتع بسرعة تحميل وتصفح تصل إلى 300 ميغابت بالثانية، لتنسى تماماً بطء الإنترنت.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>أداء مثالي للألعاب</h3>
+                    <p>بنغ منخفض جداً (50ms) يضمن لك استجابة فورية وتجربة لعب سلسة بدون تأخير.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>استقرار يدوم</h3>
+                    <p>اشتراك متواصل لمدة 12 شهر، مع ضمان عدم انقطاع الخدمة حتى في أوقات الذروة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials section">
+        <div class="container">
+            <h2 class="section-title">ماذا يقول عملاؤنا؟</h2>
+            <div class="features-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"السرعة أصبحت خرافية، والبنغ في ببجي صار ثابت وأقل من 60ms. شكراً لكم!"</p>
+                    <span class="testimonial-author">علي</span>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"كنت أعاني من التقطيع المستمر، الآن التحميل والتصفح صاروا أسرع بكثير. أنصح به الجميع."</p>
+                    <span class="testimonial-author">ليث</span>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"جودة الخدمة ممتازة والدعم الفني متواجد على مدار الساعة. أفضل اشتراك VPS جربته."</p>
+                    <span class="testimonial-author">نور</span>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing section">
+        <div class="container">
+            <h2 class="section-title">باقة الـ 12 شهر الحصرية</h2>
+            <div class="pricing-card">
+                <div class="ribbon">عرض ذهبي</div>
+                <div class="price-header">
+                    <h3>عرض خاص ومحدود</h3>
+                    <div class="price-tag">15,000 د.ع</div>
+                    <div class="price-duration">لسنة كاملة من الخدمة المميزة</div>
+                </div>
+                
+                <ul class="price-features">
+                    <li><i class="fas fa-check-circle"></i> سرعة تحميل تصل إلى 300Mbps</li>
+                    <li><i class="fas fa-check-circle"></i> بنغ 50ms مثالي للألعاب</li>
+                    <li><i class="fas fa-check-circle"></i> استقرار تام لمدة 12 شهر</li>
+                    <li><i class="fas fa-check-circle"></i> دعم فني مخصص 24/7</li>
+                    <li><i class="fas fa-check-circle"></i> ضمان استعادة الأموال خلال 12 شهر</li>
+                </ul>
+                
+                <a href="https://t.me/AA_TPT" class="cta-button">احصل على العرض الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 ملفات حيدر عادل. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
